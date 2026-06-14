@@ -2,13 +2,19 @@
 
 import { useChannel } from "@/components/ChannelContext";
 import { CHANNELS, BRAND_PROMPISE } from "@/data/channels";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export function Hero() {
   const { channel } = useChannel();
   const data = CHANNELS[channel];
 
   return (
-    <section className="relative mx-auto flex w-full max-w-6xl flex-col items-center pt-16 pb-10 px-6 text-center">
+    <section className="relative mx-auto flex w-full max-w-6xl flex-col items-center pt-12 pb-10 px-6 text-center">
+      {/* 品牌 Logo */}
+      <div className="mb-8">
+        <BrandLogo size={44} />
+      </div>
+
       <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-400/5 px-4 py-1.5 text-xs text-brand-300">
         <span className="relative flex h-1.5 w-1.5">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75" />
@@ -19,7 +25,7 @@ export function Hero() {
 
       <h1 className="mb-4 text-4xl font-bold leading-tight text-white md:text-5xl lg:text-6xl">
         {data.hero.title}
-        <span className="block mt-2 bg-gradient-to-br from-brand-300 via-brand-400 to-brand-500 bg-clip-text text-transparent">
+        <span className="block mt-2 bg-gradient-to-br from-sky-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
           {data.hero.titleAccent}
         </span>
       </h1>
@@ -28,12 +34,12 @@ export function Hero() {
         {data.hero.subtitle}
       </p>
 
-      <div className="mb-8 rounded-2xl border border-brand-400/20 bg-brand-400/5 px-5 py-3 text-sm text-brand-200">
-        {data.hero.promise}
+      <div className="mb-8 rounded-2xl border border-sky-400/20 bg-sky-500/5 px-5 py-3 text-sm text-sky-200">
+        ✦ {data.hero.promise}
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <button className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-500/30 transition-all hover:shadow-brand-500/50 md:text-base">
+        <button className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-br from-sky-400 via-violet-500 to-fuchsia-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-500/30 transition-all hover:shadow-violet-500/50 md:text-base">
           <span>{data.hero.ctaPrimary}</span>
           <span className="transition-transform group-hover:translate-x-0.5">→</span>
         </button>

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { AgentExpert } from "@/data/agents";
 import { AGENT_EXPERTS, DEPARTMENTS } from "@/data/agents";
 import { AgentChatPanel } from "./AgentChatPanel";
+import { AgentAvatar } from "./AgentAvatar";
 
 const STATUS_LABEL: Record<string, string> = {
   online: "在线",
@@ -106,17 +107,9 @@ export function AgentGrid() {
             }}
           />
           <div className="relative mb-3">
-            <div
-              className="flex h-14 w-14 items-center justify-center rounded-2xl text-lg font-bold text-white"
-              style={{
-                background: `linear-gradient(135deg, ${agent.accent}, ${agent.accent}aa)`,
-                boxShadow: `0 0 24px ${agent.accent}55`,
-              }}
-            >
-              {agent.name.slice(0, 2)}
-            </div>
+            <AgentAvatar icon={agent.icon} accent={agent.accent} size={56} />
             <span
-              className={`absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-ink-950 ${
+              className={`absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-slate-900 ${
                 agent.status === "online"
                   ? "bg-emerald-500"
                   : agent.status === "busy"
