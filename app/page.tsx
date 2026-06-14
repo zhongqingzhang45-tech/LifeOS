@@ -1,6 +1,9 @@
 import { ParticleBackground } from "@/components/ParticleBackground";
+import { ChannelProvider } from "@/components/ChannelContext";
 import { Hero } from "@/components/Hero";
+import { ChannelSwitcher } from "@/components/ChannelSwitcher";
 import { ControlCenter } from "@/components/ControlCenter";
+import { Pain } from "@/components/Pain";
 import { Departments } from "@/components/Departments";
 import { Scenarios } from "@/components/Scenarios";
 import { AgentGrid } from "@/components/AgentGrid";
@@ -16,16 +19,21 @@ export default function HomePage() {
     <main className="relative min-h-screen overflow-hidden">
       <ParticleBackground />
 
-      <Hero />
-      <ControlCenter />
-      <Departments />
-      <Scenarios />
-      <AgentGrid />
-      <SkillsLibrary />
-      <Workflow />
-      <BusinessModules />
-      <Pricing />
-      <FinalCTA />
+      <ChannelProvider>
+        <Hero />
+        <ChannelSwitcher />
+        <ControlCenter />
+        <Pain />
+        <Departments />
+        <Scenarios />
+        <AgentGrid />
+        <SkillsLibrary />
+        <Workflow />
+        <BusinessModules />
+        <Pricing />
+        <FinalCTA />
+      </ChannelProvider>
+
       <Footer />
     </main>
   );
