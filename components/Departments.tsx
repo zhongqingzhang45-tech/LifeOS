@@ -1,69 +1,55 @@
-import { DEPARTMENTS } from "@/data/content";
+"use client";
+
+import { DEPARTMENTS } from "@/data/agents";
 
 export function Departments() {
   return (
-    <section className="mx-auto mt-32 w-full max-w-6xl px-6">
-      <div className="mb-12 flex flex-col items-start justify-between gap-3 md:flex-row md:items-end">
-        <div>
-          <div className="mb-2 text-xs uppercase tracking-[0.25em] text-brand-400">
-            Core Capabilities
-          </div>
-          <h2 className="text-3xl font-semibold text-white md:text-4xl">
-            六大 AI 部门，
-            <span className="text-gradient-brand">协同作战</span>
-          </h2>
-        </div>
-        <p className="max-w-md text-sm text-gray-400">
-          产品、研发、营销、销售、客服、运营 —— 六个部门在同一个系统里自动协作，你只负责决策和方向。
+    <section className="mx-auto w-full max-w-6xl px-6 py-16">
+      <div className="mb-12 text-center">
+        <p className="mb-2 text-sm font-medium uppercase tracking-widest text-brand-400">
+          4 Departments · Four Departments
+        </p>
+        <h2 className="mb-4 text-3xl font-bold text-white md:text-4xl">
+          四大部门，自动协同
+        </h2>
+        <p className="mx-auto max-w-2xl text-sm text-gray-400 md:text-base">
+          一个人就能拥有一家完整公司的能力 —— 产品、研发、营销、运营，四大部门彼此协作，共同向你的目标推进。
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {DEPARTMENTS.map((dept, idx) => (
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {DEPARTMENTS.map((dept) => (
           <div
             key={dept.id}
-            className="group relative overflow-hidden rounded-3xl border border-white/5 bg-white/[0.02] p-7 transition hover:-translate-y-1 hover:border-brand-400/30"
-            style={{
-              animation: `slideUp 0.6s ease-out ${idx * 60}ms both`,
-            }}
+            className={`group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br ${dept.bgFrom} ${dept.bgTo} p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/20`}
+            style={{ boxShadow: `0 10px 40px -10px ${dept.accent}30` }}
           >
             <div
-              className={`pointer-events-none absolute inset-0 bg-gradient-to-br opacity-0 transition-opacity duration-500 group-hover:opacity-100 ${dept.color}`}
+              className="absolute -right-8 -top-8 h-28 w-28 rounded-full opacity-20 blur-2xl transition-opacity duration-300 group-hover:opacity-40"
+              style={{ backgroundColor: dept.accent }}
             />
 
-            <div className="relative flex items-start justify-between">
-              <div
-                className="font-mono text-5xl font-bold"
-                style={{ color: `${dept.accent}66` }}
-              >
-                {dept.number}
-              </div>
-              <div
-                className="flex h-12 w-12 items-center justify-center rounded-2xl text-xl"
-                style={{
-                  background: `${dept.accent}15`,
-                  color: dept.accent,
-                }}
-              >
-                {dept.icon}
-              </div>
+            <div className="relative mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-2xl">
+              {dept.icon}
             </div>
 
-            <h3 className="relative mt-6 text-xl font-semibold text-white">
+            <h3 className="relative mb-2 text-lg font-bold text-white">
               {dept.name}
             </h3>
-            <p className="relative mt-1 text-xs text-gray-400">{dept.tagline}</p>
-            <p className="relative mt-4 text-sm leading-relaxed text-gray-300">
+            <p className="relative mb-4 text-sm font-medium text-white/90">
+              {dept.tagline}
+            </p>
+            <p className="relative mb-6 text-xs leading-relaxed text-gray-400">
               {dept.description}
             </p>
 
-            <div className="relative mt-5 flex flex-wrap gap-1.5">
-              {dept.deliverables.map((d) => (
+            <div className="relative mt-auto flex flex-wrap gap-1.5">
+              {dept.highlights.map((h) => (
                 <span
-                  key={d}
-                  className="rounded-full border border-white/5 bg-ink-950/50 px-2.5 py-1 text-[11px] text-gray-400"
+                  key={h}
+                  className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-gray-300"
                 >
-                  {d}
+                  {h}
                 </span>
               ))}
             </div>

@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 
 const TITLES = [
-  "一个人，也能拥有一家公司的执行能力。",
-  "从想法到落地，AI 团队为你全程推进。",
-  "让你的每一个想法，都有 10 位 AI 专家在背后支持。",
+  "一套融合 120+ AI 专家的完整公司能力。",
+  "让每一个想法都有产品、研发、营销、运营团队一起推进。",
+  "从 0 到 1 的每一步，都有 AI 专家同行。",
 ];
 
 export function Hero() {
@@ -35,7 +35,7 @@ export function Hero() {
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75" />
           <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400" />
         </span>
-        AI Business Operating System
+        LifeOS · AI Business Operating System
       </div>
 
       <h1 className="mb-6 text-5xl font-bold leading-tight text-white md:text-6xl lg:text-7xl">
@@ -47,46 +47,49 @@ export function Hero() {
 
       <div className="mb-8 flex min-h-[64px] items-center justify-center">
         <p
-          className="animate-fade-in max-w-2xl text-base leading-relaxed text-gray-300 md:text-lg"
+          className="animate-fade-in max-w-3xl text-base leading-relaxed text-gray-300 md:text-lg"
+          key={idx}
           suppressHydrationWarning
         >
           {hydrated ? TITLES[idx] : TITLES[0]}
         </p>
       </div>
 
-      <p className="max-w-2xl text-sm text-gray-500 md:text-base">
-        产品经理、设计师、研发工程师、营销顾问、销售顾问、运营顾问、客服专家 —— 全天候在线。
+      <p className="mb-10 max-w-2xl text-sm text-gray-400 md:text-base">
+        融合 agency-agents 的业务能力 + open-design 的创意与品牌系统，为你自动组建
+        产品、研发、营销、运营 四大部门 —— 只需要说出你的目标。
       </p>
 
-      <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
+      <div className="flex flex-wrap items-center justify-center gap-3">
         <button
-          onClick={() => scrollToId("lifeos-agent-team")}
-          className="group relative inline-flex items-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-brand-400 to-brand-500 px-7 py-3.5 text-sm font-semibold text-ink-950 transition shadow-glow hover:brightness-110 active:scale-95"
+          type="button"
+          onClick={() => openAgentChat("product-manager")}
+          className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-500/30 transition-all hover:shadow-brand-500/50 md:text-base"
         >
-          <span>免费开始</span>
-          <span className="transition group-hover:translate-x-0.5">→</span>
+          <span>立即启动 AI 公司</span>
+          <span className="transition-transform group-hover:translate-x-0.5">→</span>
         </button>
         <button
-          onClick={() => openAgentChat("product-manager")}
-          className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/[0.03] px-7 py-3.5 text-sm font-medium text-white transition hover:border-brand-400/40 hover:text-brand-300 active:scale-95"
+          type="button"
+          onClick={() => scrollToId("lifeos-agent-team")}
+          className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white/90 backdrop-blur transition-colors hover:border-white/30 hover:bg-white/10 md:text-base"
         >
-          <span>▶</span>
-          <span>立即体验对话</span>
+          查看专家团队
         </button>
       </div>
 
-      <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-gray-500">
-        <div className="flex items-center gap-1.5">
-          <span className="text-brand-300">✓</span> 无需信用卡
+      <div className="mt-12 flex flex-wrap items-center justify-center gap-3 text-xs text-gray-400 md:text-sm">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
+          <span className="text-emerald-400">●</span> 12+ 业务专家
         </div>
-        <div className="flex items-center gap-1.5">
-          <span className="text-brand-300">✓</span> 10 位 AI 员工
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
+          <span className="text-sky-400">●</span> 153 品牌设计体系
         </div>
-        <div className="flex items-center gap-1.5">
-          <span className="text-brand-300">✓</span> 6 大部门协同
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
+          <span className="text-amber-400">●</span> 157 创意技能
         </div>
-        <div className="flex items-center gap-1.5">
-          <span className="text-brand-300">✓</span> 3 分钟上手
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
+          <span className="text-rose-400">●</span> 全链路自动化
         </div>
       </div>
     </section>

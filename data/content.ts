@@ -276,9 +276,9 @@ export interface WorkflowStep {
 }
 
 export const WORKFLOW_STEPS: WorkflowStep[] = [
-  { step: "STEP 1", title: "提出目标", description: "用一句话告诉 LifeOS 你想做什么。", icon: "①" },
-  { step: "STEP 2", title: "AI 拆解任务", description: "系统自动把目标拆成可执行的任务清单。", icon: "②" },
-  { step: "STEP 3", title: "匹配专家", description: "智能分配给最合适的 AI 部门与专家。", icon: "③" },
-  { step: "STEP 4", title: "执行工作", description: "多 Agent 协同工作，你可以实时查看进度。", icon: "④" },
-  { step: "STEP 5", title: "输出结果", description: "文档 / 代码 / 方案 / 数据报表自动交付。", icon: "⑤" },
+  { step: "STEP 1", title: "说出目标", description: "用一句话告诉 LifeOS 你的想法 —— 产品、营销、运营都可以。", icon: "①" },
+  { step: "STEP 2", title: "产品定方案", description: "AI 产品经理拆解需求，定义 MVP、版本路线、用户画像。", icon: "②" },
+  { step: "STEP 3", title: "研发 / 创意 落地", description: "研发部交付可运行的代码，创意部输出统一的品牌与视觉规范。", icon: "③" },
+  { step: "STEP 4", title: "营销 / 运营 放大", description: "增长黑客、内容、小红书、短视频全渠道推进，自动复盘数据。", icon: "④" },
+  { step: "STEP 5", title: "交付结果", description: "PRD、代码、设计稿、营销文案、销售话术、运营报告 —— 全部自动交付。", icon: "⑤" },
 ];

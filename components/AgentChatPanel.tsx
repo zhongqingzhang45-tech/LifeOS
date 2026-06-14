@@ -11,7 +11,7 @@ interface ChatMessage {
 }
 
 interface Props {
-  agent: AgentExpert;
+  agent: AgentExpert | null;
   onClose: () => void;
 }
 
@@ -69,6 +69,7 @@ const PROMPT_SUGGESTIONS: Record<string, string[]> = {
 };
 
 export function AgentChatPanel({ agent, onClose }: Props) {
+  if (!agent) return null;
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: "welcome",
